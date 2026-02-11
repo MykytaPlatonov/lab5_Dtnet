@@ -1,0 +1,75 @@
+@model IQueryable<Course>
+
+    @{
+    ViewBag.Title = "Courses Management";
+    Layout = "_Layout";
+    }
+
+    <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="bi bi-book"></i> Courses Management</h2>
+            <a asp-action="Create" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> Add New Course
+            </a>
+        </div>
+
+        @if (TempData["message"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["message"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+        @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            No courses found. <a asp-action="Create">Create your first course</a>.
+        </div>
+    }
+    else
+    {
+        <table class="table table-striped table-bordered table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Instructor</th>
+                    <th>Price</th>
+                    <th>Duration</th>
+                    <th>Level</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                <tr>
+                    <td>@item.Name</td>
+                    <td><span class="badge bg-info">@item.Category</span></td>
+                    <td>@(item.Instructor?.FullName ?? "Not assigned")</td>
+                    <td>@item.Price.ToString("C")</td>
+                    <td>@item.DurationHours hours</td>
+                    <td><span class="badge @(item.Level == "Beginner" ? "bg-success" : item.Level == "Intermediate" ? "bg-warning" : "bg-danger")">@item.Level</span></td>
+                    <td>
+                        <div class="btn-group btn-group-sm" role="group">
+                            <a asp-action="Details" asp-route-id="@item.CourseID"
+                               class="btn btn-info" title="View Details">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                            <a asp-action="Edit" asp-route-id="@item.CourseID"
+                               class="btn btn-warning" title="Edit">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@item.CourseID"
+                               class="btn btn-danger" title="Delete">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    }
+    </div>

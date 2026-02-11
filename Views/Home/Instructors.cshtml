@@ -1,0 +1,14 @@
+@model IEnumerable<Instructor>
+
+    <h2>Our Instructors</h2>
+
+    @foreach (var instructor in Model)
+{
+    <div class="card mb-3">
+        <div class="card-body">
+            <h5>@instructor.FullName</h5>
+            <p>@instructor.Specialization - @instructor.YearsOfExperience years experience</p>
+            <p>Courses: @instructor.Courses.Count()</p>
+        </div>
+    </div>
+}

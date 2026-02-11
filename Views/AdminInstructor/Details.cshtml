@@ -1,0 +1,55 @@
+@model Instructor
+
+@{
+    ViewBag.Title = "Instructor Details";
+}
+
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <h2 class="mb-0"><i class="bi bi-person-badge"></i> Instructor Details</h2>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-8">
+                    <h3>@Model.FullName</h3>
+                    <p><strong>Specialization:</strong> @Model.Specialization</p>
+                    <p><strong>Experience:</strong> @Model.YearsOfExperience years</p>
+                    <p><strong>Email:</strong> @Model.Email</p>
+                    <p><strong>Phone:</strong> @Model.Phone</p>
+                </div>
+            </div>
+
+            <hr />
+
+            <h4>Bio</h4>
+            <p>@Model.Bio</p>
+
+            <hr />
+
+            <h4>Assigned Courses</h4>
+            @if (Model.Courses != null && Model.Courses.Any())
+            {
+            <ul class="list-group">
+                @foreach (var course in Model.Courses)
+                    {
+                <li class="list-group-item">
+                    <strong>@course.Name</strong> - @course.Category
+                    <span class="badge bg-info float-end">@course.Price.ToString("C")</span>
+                </li>
+                    }
+            </ul>
+            }
+            else
+            {
+            <p class="text-muted">No courses assigned to this instructor.</p>
+            }
+        </div>
+        <div class="card-footer">
+            <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            <a asp-action="Edit" asp-route-id="@Model.InstructorID" class="btn btn-warning">
+                <i class="bi bi-pencil"></i> Edit
+            </a>
+        </div>
+    </div>
+</div>

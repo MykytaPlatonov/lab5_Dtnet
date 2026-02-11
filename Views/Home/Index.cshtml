@@ -1,0 +1,140 @@
+@model CourseSystem.Models.ViewModels.CourseListViewModel
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="display-4 text-primary">
+            <i class="bi bi-book-half"></i> Available Courses
+        </h1>
+        <p class="lead">Choose from our selection of professional courses</p>
+
+        @if (!string.IsNullOrEmpty(Model.CurrentCategory))
+        {
+        <div class="alert alert-info">
+            <i class="bi bi-funnel"></i> Filtered by category: <strong>@Model.CurrentCategory</strong>
+            <a asp-action="Index" class="btn btn-sm btn-outline-info ms-3">Clear filter</a>
+        </div>
+        }
+    </div>
+</div>
+
+<!-- Курси через Partial View -->
+<div class="row">
+    @foreach (var course in Model.Courses)
+    {
+    <partial name="CourseSummary" model="course" />
+    }
+</div>
+
+<!-- Пагінація -->
+@if (Model.PagingInfo.TotalPages > 1)
+{
+<div class="row mt-4">
+    <div class="col-12">
+        <nav aria-label="Course pagination">
+            <ul class="pagination justify-content-center">
+                <!-- Previous -->
+                @if (Model.PagingInfo.CurrentPage > 1)
+                    {
+                <li class="page-item">
+                    <a class="page-link"
+                       asp-action="Index"
+                       asp-route-category="@Model.CurrentCategory"
+                       asp-route-page="@(Model.PagingInfo.CurrentPage - 1)">
+                        <i class="bi bi-chevron-left"></i> Previous
+                    </a>
+                </li>
+                    }
+                    else
+                    {
+                <li class="page-item disabled">
+                    <span class="page-link">
+                        <i class="bi bi-chevron-left"></i> Previous
+                    </span>
+                </li>
+                    }
+
+                <!-- Page Numbers -->
+                @for (int i = 1; i <= Model.PagingInfo.TotalPages; i++)
+                    {
+                        if (i == Model.PagingInfo.CurrentPage)
+                        {
+                <li class="page-item active" aria-current="page">
+                    <span class="page-link">@i</span>
+                </li>
+                        }
+                        else
+                        {
+                <li class="page-item">
+                    <a class="page-link"
+                       asp-action="Index"
+                       asp-route-category="@Model.CurrentCategory"
+                       asp-route-page="@i">@i</a>
+                </li>
+                        }
+                    }
+
+                <!-- Next -->
+                @if (Model.PagingInfo.CurrentPage < Model.PagingInfo.TotalPages)
+                    {
+                <li class="page-item">
+                    <a class="page-link"
+                       asp-action="Index"
+                       asp-route-category="@Model.CurrentCategory"
+                       asp-route-page="@(Model.PagingInfo.CurrentPage + 1)">
+                        Next <i class="bi bi-chevron-right"></i>
+                    </a>
+                </li>
+                    }
+                    else
+                    {
+                <li class="page-item disabled">
+                    <span class="page-link">
+                        Next <i class="bi bi-chevron-right"></i>
+                    </span>
+                </li>
+                    }
+            </ul>
+
+            <!-- Page Info -->
+            <div class="text-center mt-2">
+                <p class="text-muted">
+                    Page @Model.PagingInfo.CurrentPage of @Model.PagingInfo.TotalPages
+                    (@Model.PagingInfo.TotalItems total courses found)
+                    @if (!string.IsNullOrEmpty(Model.CurrentCategory))
+                        {
+                    <span class="badge bg-info">Category: @Model.CurrentCategory</span>
+                        }
+                </p>
+            </div>
+        </nav>
+    </div>
+</div>
+}
+else if (Model.PagingInfo.TotalItems == 0)
+{
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="alert alert-warning">
+            <h5><i class="bi bi-exclamation-triangle"></i> No courses found</h5>
+            <p>No courses available in this category. Try selecting a different category.</p>
+        </div>
+    </div>
+</div>
+}
+
+<!-- Додатковий контент -->
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card bg-light">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-info-circle"></i> How it works</h5>
+                <ol>
+                    <li>Browse courses by category using the sidebar</li>
+                    <li>Click "Add to Cart" to select courses</li>
+                    <li>View your cart to review selections</li>
+                    <li>Proceed to checkout when ready</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>

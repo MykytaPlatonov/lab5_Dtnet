@@ -1,0 +1,22 @@
+@model CourseSystem.Models.Cart
+
+<div>
+    @if (Model.Lines.Any())
+    {
+    <small class="text-muted">
+        <i class="bi bi-cart3"></i>
+        @Model.Lines.Sum(x => x.Quantity) course(s)
+        @Model.ComputeTotalValue().ToString("C")
+    </small>
+    <br />
+    <a class="btn btn-sm btn-outline-success mt-2" asp-controller="Cart" asp-action="Index">
+        <i class="bi bi-eye"></i> View Cart
+    </a>
+    }
+    else
+    {
+    <small class="text-muted">
+        <i class="bi bi-cart"></i> (empty)
+    </small>
+    }
+</div>

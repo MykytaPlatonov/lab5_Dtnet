@@ -1,0 +1,21 @@
+@model IEnumerable<string>
+
+    <div class="list-group">
+        <a class="list-group-item list-group-item-action @(ViewBag.SelectedCategory == null ? "active" : "")"
+           asp-controller="Home"
+           asp-action="Index"
+           asp-route-category="">
+            All Categories
+        </a>
+
+        @foreach (string category in Model ?? Enumerable.Empty<string>())
+    {
+        <a class="list-group-item list-group-item-action @(ViewBag.SelectedCategory as string == category ? "active" : "")"
+           asp-controller="Home"
+           asp-action="Index"
+           asp-route-category="@category"
+           asp-route-page="1">
+            @category
+        </a>
+    }
+    </div>

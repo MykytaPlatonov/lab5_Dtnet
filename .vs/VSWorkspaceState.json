@@ -1,0 +1,16 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\Components",
+    "\\Views",
+    "\\Views\\Account",
+    "\\Views\\AdminCourse",
+    "\\Views\\AdminInstructor",
+    "\\Views\\Cart",
+    "\\Views\\Shared",
+    "\\Views\\Shared\\Components",
+    "\\Views\\Shared\\Components\\CartSummary"
+  ],
+  "SelectedNode": "\\Controllers\\AccountController.cs",
+  "PreviewInSolutionExplorer": false
+}

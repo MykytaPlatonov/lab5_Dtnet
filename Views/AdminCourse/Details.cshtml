@@ -1,0 +1,124 @@
+@model Course
+
+@{
+    ViewBag.Title = "Course Details";
+    Layout = "_Layout";
+}
+
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h2 class="mb-0"><i class="bi bi-book"></i> Course Details</h2>
+            <div>
+                <span class="badge @(Model.IsActive ? "bg-success" : "bg-secondary") fs-6">
+                    @(Model.IsActive ? "Active" : "Inactive")
+                </span>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-lg-8">
+                    <h3 class="text-primary">@Model.Name</h3>
+                    <div class="mb-3">
+                        <span class="badge bg-info fs-6">@Model.Category</span>
+                        <span class="badge @(Model.Level == "Beginner" ? "bg-success" : Model.Level == "Intermediate" ? "bg-warning" : "bg-danger") fs-6 ms-2">@Model.Level</span>
+                    </div>
+
+                    <div class="mb-4">
+                        <h5>Description</h5>
+                        <p class="lead">@Model.Description</p>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <h5>Course Information</h5>
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span><i class="bi bi-clock text-primary"></i> Duration:</span>
+                                    <span class="fw-bold">@Model.DurationHours hours</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span><i class="bi bi-currency-dollar text-primary"></i> Price:</span>
+                                    <span class="fw-bold">@Model.Price.ToString("C")</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span><i class="bi bi-calendar text-primary"></i> Start Date:</span>
+                                    <span class="fw-bold">@(Model.StartDate?.ToString("d") ?? "Not set")</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span><i class="bi bi-people text-primary"></i> Max Students:</span>
+                                    <span class="fw-bold">@Model.MaxStudents</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="col-md-6">
+                            <h5>Instructor</h5>
+                            @if (Model.Instructor != null)
+                            {
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">@Model.Instructor.FullName</h6>
+                                    <p class="card-text">
+                                        <i class="bi bi-envelope"></i> @Model.Instructor.Email<br />
+                                        <i class="bi bi-telephone"></i> @Model.Instructor.Phone<br />
+                                        <i class="bi bi-award"></i> @Model.Instructor.Specialization<br />
+                                        <i class="bi bi-star"></i> @Model.Instructor.YearsOfExperience years experience
+                                    </p>
+                                </div>
+                            </div>
+                            }
+                            else
+                            {
+                            <div class="alert alert-warning">
+                                <i class="bi bi-exclamation-triangle"></i> No instructor assigned to this course.
+                            </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="card">
+                        <div class="card-header bg-secondary text-white">
+                            <h5 class="mb-0">Actions</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-grid gap-2">
+                                <a asp-action="Edit" asp-route-id="@Model.CourseID"
+                                   class="btn btn-warning btn-lg mb-2">
+                                    <i class="bi bi-pencil"></i> Edit Course
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@Model.CourseID"
+                                   class="btn btn-danger btn-lg mb-2">
+                                    <i class="bi bi-trash"></i> Delete Course
+                                </a>
+                                <a asp-action="Index" class="btn btn-outline-secondary btn-lg">
+                                    <i class="bi bi-list"></i> Back to List
+                                </a>
+                            </div>
+
+                            <hr class="my-4">
+
+                            <div class="text-center">
+                                <div class="mb-2">
+                                    <span class="h2 text-success">@Model.Price.ToString("C")</span>
+                                </div>
+                                <button class="btn btn-success btn-lg w-100">
+                                    <i class="bi bi-cart-plus"></i> Enroll Now
+                                </button>
+                                <small class="text-muted d-block mt-2">@Model.MaxStudents seats available</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer text-muted">
+            <small>
+                <i class="bi bi-info-circle"></i> Course ID: @Model.CourseID |
+                Last updated: @DateTime.Now.ToString("g")
+            </small>
+        </div>
+    </div>
+</div>

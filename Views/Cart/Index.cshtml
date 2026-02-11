@@ -1,0 +1,71 @@
+@model CourseSystem.Models.Cart
+
+<h2>Your Course Cart</h2>
+
+@if (!Model.Lines.Any())
+{
+<div class="alert alert-info">
+    <h4>Your cart is empty</h4>
+    <p>Add some courses to get started!</p>
+</div>
+}
+else
+{
+<table class="table table-bordered table-striped">
+    <thead class="thead-dark">
+        <tr>
+            <th>Course</th>
+            <th>Instructor</th>
+            <th>Duration</th>
+            <th class="text-right">Price</th>
+            <th class="text-right">Subtotal</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var line in Model.Lines)
+            {
+        <tr>
+            <td class="text-left">@line.Course.Name</td>
+            <td class="text-left">@line.Course.Instructor</td>
+            <td class="text-center">@line.Course.DurationHours hours</td>
+            <td class="text-right">@line.Course.Price.ToString("C")</td>
+            <td class="text-right">
+                @((line.Quantity * line.Course.Price).ToString("C"))
+            </td>
+            <td class="text-center">
+                <form asp-controller="Cart" asp-action="RemoveFromCart" method="post">
+                    <input type="hidden" name="courseId" value="@line.Course.CourseID" />
+                    <button type="submit" class="btn btn-sm btn-danger">
+                        <i class="bi bi-trash"></i> Remove
+                    </button>
+                </form>
+            </td>
+        </tr>
+            }
+    </tbody>
+    <tfoot>
+        <tr>
+            <td colspan="4" class="text-right"><strong>Total:</strong></td>
+            <td class="text-right">
+                <strong>@Model.ComputeTotalValue().ToString("C")</strong>
+            </td>
+            <td></td>
+        </tr>
+    </tfoot>
+</table>
+
+<div class="text-center">
+    <a class="btn btn-primary" href="/">
+        <i class="bi bi-arrow-left"></i> Continue Shopping
+    </a>
+    <a class="btn btn-success" href="#">
+        <i class="bi bi-check-circle"></i> Proceed to Checkout
+    </a>
+    <form asp-controller="Cart" asp-action="ClearCart" method="post" style="display:inline">
+        <button type="submit" class="btn btn-danger">
+            <i class="bi bi-x-circle"></i> Clear Cart
+        </button>
+    </form>
+</div>
+}
